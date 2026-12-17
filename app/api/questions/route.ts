@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { requireAccess } from "@/lib/access";
 import { askAI, errorResponse, UserFacingError } from "@/lib/ai";
 import { isPhotoData } from "@/lib/photo-rules";
 import { buildQuestions, MAX_ASKED, MAX_PRINTED } from "@/lib/questions";
@@ -51,7 +50,6 @@ const INSTRUCTIONS = `당신은 1인 쇼핑몰 운영자의 상세페이지 작�
 
 export async function POST(request: Request) {
   try {
-    await requireAccess();
     const body = requestSchema.safeParse(await request.json().catch(() => null));
     if (!body.success) {
       throw new UserFacingError("상품 사진을 다시 올려 주세요.", 400);

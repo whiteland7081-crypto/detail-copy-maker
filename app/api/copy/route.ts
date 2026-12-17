@@ -1,5 +1,4 @@
 import { z } from "zod";
-import { requireAccess } from "@/lib/access";
 import { askAI, errorResponse, UserFacingError } from "@/lib/ai";
 import { buildCopy, splitAnswers } from "@/lib/copy";
 import { isPhotoData } from "@/lib/photo-rules";
@@ -60,7 +59,6 @@ const INSTRUCTIONS = `당신은 1인 쇼핑몰 운영자를 대신해 상세페�
 
 export async function POST(request: Request) {
   try {
-    await requireAccess();
     const body = requestSchema.safeParse(await request.json().catch(() => null));
     if (!body.success) {
       throw new UserFacingError("사진과 답변을 다시 확인해 주세요.", 400);

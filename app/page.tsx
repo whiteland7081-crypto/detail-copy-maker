@@ -1,7 +1,4 @@
-import { Suspense } from "react";
-import { hasAccess } from "@/lib/access";
 import DetailMaker from "./detail-maker";
-import PasswordForm from "./password-form";
 
 export default function Home() {
   return (
@@ -12,14 +9,7 @@ export default function Home() {
           상품 사진 1장으로 상세페이지 문구와 이미지를 만들어요.
         </p>
       </header>
-      <Suspense fallback={null}>
-        <Gate />
-      </Suspense>
+      <DetailMaker />
     </main>
   );
-}
-
-/** 비밀번호를 맞게 넣은 브라우저에만 앱을 보여 준다. */
-async function Gate() {
-  return (await hasAccess()) ? <DetailMaker /> : <PasswordForm />;
 }
