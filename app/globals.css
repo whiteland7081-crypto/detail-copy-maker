@@ -1,0 +1,14 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans:
+    "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans KR", system-ui,
+    sans-serif;
+}
+
+body {
+  background: #f7f6f3;
+  color: #1c1917;
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
